@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="{{@site.locale}}" {{#match @custom.color_scheme "Dark"}}class="dark"{{/match}}>
+<head>
+    {{!-- Document Settings --}}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="MobileOptimized" content="320">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    {{!-- Theme Color --}}
+    <meta name="theme-color" content="#0e63f3">
+    <meta name="msapplication-TileColor" content="#0e63f3">
+
+    {{!-- Site Title --}}
+    <title>{{meta_title}}</title>
+
+    {{!-- Site Description --}}
+    <meta name="description" content="{{meta_description}}">
+
+    {{!-- Canonical URL --}}
+    <link rel="canonical" href="{{url absolute="true"}}">
+
+    {{!-- Open Graph --}}
+    <meta property="og:site_name" content="{{@site.title}}">
+    <meta property="og:type" content="{{#is "post"}}article{{else}}website{{/is}}">
+    <meta property="og:title" content="{{meta_title}}">
+    <meta property="og:description" content="{{meta_description}}">
+    <meta property="og:url" content="{{url absolute="true"}}">
+    <meta property="og:image" content="{{#if feature_image}}{{img_url feature_image size="l"}}{{else}}{{@site.cover_image}}{{/if}}">
+    {{#is "post"}}
+        <meta property="article:published_time" content="{{date published_at format="YYYY-MM-DD"}}">
+        <meta property="article:modified_time" content="{{date updated_at format="YYYY-MM-DD"}}">
+        {{#foreach tags}}
+            <meta property="article:tag" content="{{name}}">
+        {{/foreach}}
+    {{/is}}
+
+    {{!-- Twitter Card --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{meta_title}}">
+    <meta name="twitter:description" content="{{meta_description}}">
+    <meta name="twitter:url" content="{{url absolute="true"}}">
+    <meta name="twitter:image" content="{{#if feature_image}}{{img_url feature_image size="l"}}{{else}}{{@site.cover_image}}{{/if}}">
+    <meta name="twitter:site" content="@{{@site.twitter}}">
+    {{#is "post"}}
+        <meta name="twitter:creator" content="@{{primary_author.twitter}}">
+    {{/is}}
+
+    {{!-- Structured Data --}}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "{{#is "post"}}Article{{else}}WebSite{{/is}}",
+        "name": "{{meta_title}}",
+        "headline": "{{meta_title}}",
+        "description": "{{meta_description}}",
+        "url": "{{url absolute="true"}}",
+        {{#if feature_image}}"image": "{{img_url feature_image size="l"}}",{{/if}}
+        {{#is "post"}}
+        "datePublished": "{{date published_at format="YYYY-MM-DD"}}",
+        "dateModified": "{{date updated_at format="YYYY-MM-DD"}}",
+        "author": {
+            "@type": "Person",
+            "name": "{{primary_author.name}}",
+            "url": "{{primary_author.url absolute="true"}}"
+        },
+        {{/is}}
+        "publisher": {
+            "@type": "Organization",
+            "name": "{{@site.title}}",
+            "url": "{{@site.url}}",
+            {{#if @site.logo}}"logo": "{{@site.logo}}"{{/if}}
+        }
+    }
+    </script>
+
+    {{!-- Favicon --}}
+    {{#if @site.icon}}
+        <link rel="icon" href="{{@site.icon}}" type="image/png">
+    {{/if}}
+
+    {{!-- Fonts --}}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    {{!-- Theme CSS --}}
+    <link rel="stylesheet" type="text/css" href="{{asset "built/main.min.css"}}">
+
+    {{!-- Ghost Head --}}
+    {{ghost_head}}
+</head>
+
+<body class="{{body_class}} font-sans antialiased">
+    {{!-- Skip to content link for accessibility --}}
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary-500 text-white px-4 py-2 rounded-lg z-50">
+        Skip to main content
+    </a>
+
+    {{!-- Header --}}
+    {{> header}}
+
+    {{!-- Main Content --}}
+    <main id="main-content" class="main-content">
+        {{{body}}}
+    </main>
+
+    {{!-- Footer --}}
+    {{> footer}}
+
+    {{!-- Theme JavaScript --}}
+    <script src="{{asset "built/main.min.js"}}" defer></script>
+
+    {{!-- Ghost Foot --}}
+    {{ghost_foot}}
+
+    {{!-- Analytics --}}
+    {{#if @site.codeinjection_foot}}
+        {{{@site.codeinjection_foot}}}
+    {{/if}}
+</body>
+</html>

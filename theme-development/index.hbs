@@ -1,0 +1,174 @@
+{{!< default}}
+
+{{!-- Homepage Template - Brief Theme Style --}}
+
+{{!-- Hero Section --}}
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                The best <span class="gradient-text">design + code</span> newsletter
+                to stay well ahead of the curve
+            </h1>
+            <p class="hero-description">
+                {{#if @site.description}}
+                    {{@site.description}}
+                {{else}}
+                    Join thousands of designers and developers who get the latest insights, tutorials, and resources delivered to their inbox every week.
+                {{/if}}
+            </p>
+
+            {{!-- Newsletter Signup --}}
+            {{> newsletter-signup}}
+        </div>
+    </div>
+</section>
+
+{{!-- Social Proof Section --}}
+{{> social-proof}}
+
+{{!-- Featured Posts Section --}}
+{{#if posts}}
+<section class="featured-section py-16">
+    <div class="container">
+        <div class="text-center mb-12">
+            <h2 class="heading-2">Latest Articles</h2>
+            <p class="body-large text-gray-600">
+                Discover the latest insights in design and development
+            </p>
+        </div>
+
+        {{!-- Featured Grid --}}
+        <div class="featured-grid">
+            {{!-- Main Featured Post --}}
+            {{#get "posts" limit="1" filter="featured:true"}}
+                {{#foreach posts}}
+                    <article class="featured-post-main">
+                        {{#if feature_image}}
+                            <div class="featured-post-image">
+                                <a href="{{url}}">
+                                    <img
+                                        src="{{img_url feature_image size="l"}}"
+                                        alt="{{title}}"
+                                        loading="lazy"
+                                    >
+                                </a>
+                            </div>
+                        {{/if}}
+
+                        <div class="featured-post-content">
+                            <header class="featured-post-header">
+                                {{#if primary_tag}}
+                                    <a href="{{primary_tag.url}}" class="featured-post-tag">
+                                        {{primary_tag.name}}
+                                    </a>
+                                {{/if}}
+
+                                <h2 class="featured-post-title">
+                                    <a href="{{url}}">{{title}}</a>
+                                </h2>
+
+                                <p class="featured-post-excerpt">
+                                    {{excerpt words="30"}}
+                                </p>
+                            </header>
+
+                            <footer class="featured-post-meta">
+                                <div class="post-author">
+                                    {{#if primary_author.profile_image}}
+                                        <img
+                                            src="{{img_url primary_author.profile_image size="xs"}}"
+                                            alt="{{primary_author.name}}"
+                                            class="author-avatar"
+                                        >
+                                    {{/if}}
+                                    <span class="author-name">{{primary_author.name}}</span>
+                                </div>
+
+                                <div class="post-date">
+                                    <time datetime="{{date published_at format="YYYY-MM-DD"}}">
+                                        {{date published_at format="MMM DD, YYYY"}}
+                                    </time>
+                                    {{#if reading_time}}
+                                        <span class="reading-time">{{reading_time}}</span>
+                                    {{/if}}
+                                </div>
+                            </footer>
+                        </div>
+                    </article>
+                {{/foreach}}
+            {{/get}}
+
+            {{!-- Secondary Featured Posts --}}
+            <div class="featured-posts-secondary">
+                {{#get "posts" limit="3" filter="featured:true" offset="1"}}
+                    {{#foreach posts}}
+                        <article class="featured-post-secondary">
+                            {{#if feature_image}}
+                                <div class="secondary-post-image">
+                                    <a href="{{url}}">
+                                        <img
+                                            src="{{img_url feature_image size="m"}}"
+                                            alt="{{title}}"
+                                            loading="lazy"
+                                        >
+                                    </a>
+                                </div>
+                            {{/if}}
+
+                            <div class="secondary-post-content">
+                                {{#if primary_tag}}
+                                    <a href="{{primary_tag.url}}" class="secondary-post-tag">
+                                        {{primary_tag.name}}
+                                    </a>
+                                {{/if}}
+
+                                <h3 class="secondary-post-title">
+                                    <a href="{{url}}">{{title}}</a>
+                                </h3>
+
+                                <div class="secondary-post-meta">
+                                    <time datetime="{{date published_at format="YYYY-MM-DD"}}">
+                                        {{date published_at format="MMM DD"}}
+                                    </time>
+                                    {{#if reading_time}}
+                                        <span class="reading-time">{{reading_time}}</span>
+                                    {{/if}}
+                                </div>
+                            </div>
+                        </article>
+                    {{/foreach}}
+                {{/get}}
+            </div>
+        </div>
+    </div>
+</section>
+{{/if}}
+
+{{!-- Newsletter Issues Section --}}
+<section class="newsletter-issues py-16 bg-gray-50">
+    <div class="container">
+        <div class="text-center mb-12">
+            <h2 class="heading-2">All Articles</h2>
+            <p class="body-large text-gray-600">
+                Browse our complete collection of design and development insights
+            </p>
+        </div>
+
+        {{!-- Tag Filter --}}
+        {{> tag-filter}}
+
+        {{!-- Posts Grid --}}
+        <div class="posts-grid">
+            {{#foreach posts}}
+                {{> post-card}}
+            {{/foreach}}
+        </div>
+
+        {{!-- Pagination --}}
+        {{pagination}}
+    </div>
+</section>
+
+{{!-- Newsletter CTA Section --}}
+{{> newsletter-cta}}

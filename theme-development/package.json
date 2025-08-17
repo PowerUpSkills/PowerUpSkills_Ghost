@@ -1,0 +1,93 @@
+{
+  "name": "powerupskills-brief",
+  "version": "1.0.0",
+  "description": "PowerUpSkills Ghost theme - Brief replica with modern development workflow",
+  "main": "index.js",
+  "engines": {
+    "ghost": ">=6.0.0",
+    "node": ">=22.0.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "PowerUpSkills",
+    "email": "jaydee.powerupskills@gmail.com",
+    "url": "https://powerupskills.dev"
+  },
+  "keywords": [
+    "ghost",
+    "theme",
+    "newsletter",
+    "design",
+    "development",
+    "brief"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/douloumis/powerupskills.git"
+  },
+  "scripts": {
+    "dev": "gulp watch",
+    "build": "NODE_ENV=production gulp build",
+    "test": "gscan .",
+    "zip": "gulp zip",
+    "deploy:staging": "npm run build && node scripts/deploy.js staging",
+    "deploy:prod": "npm run test && npm run build && node scripts/deploy.js production",
+    "backup": "node scripts/backup.js",
+    "setup": "npm install && npm run build",
+    "clean": "rimraf assets/built dist *.zip",
+    "lint:css": "stylelint 'assets/css/**/*.css'",
+    "lint:js": "eslint 'assets/js/**/*.js'",
+    "format": "prettier --write 'assets/**/*.{css,js}'",
+    "validate": "npm run lint:css && npm run lint:js && npm run test",
+    "start": "npm run dev"
+  },
+  "config": {
+    "posts_per_page": 12,
+    "image_sizes": {
+      "xs": 150,
+      "s": 300,
+      "m": 600,
+      "l": 1000,
+      "xl": 2000
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.10",
+    "autoprefixer": "^10.4.16",
+    "browser-sync": "^2.29.3",
+    "cssnano": "^6.0.1",
+    "dotenv": "^16.3.1",
+    "eslint": "^8.55.0",
+    "gulp": "^4.0.2",
+    "gulp-concat": "^2.6.1",
+    "gulp-if": "^3.0.0",
+    "gulp-imagemin": "^8.0.0",
+    "gulp-postcss": "^9.0.1",
+    "gulp-rename": "^2.0.0",
+    "gulp-sourcemaps": "^3.0.0",
+    "gulp-terser": "^2.1.0",
+    "gulp-zip": "^5.1.0",
+    "gscan": "^4.39.0",
+    "postcss": "^8.4.31",
+    "postcss-import": "^15.1.0",
+    "prettier": "^3.1.0",
+    "rimraf": "^5.0.5",
+    "stylelint": "^15.11.0",
+    "stylelint-config-standard": "^34.0.0",
+    "tailwindcss": "^3.3.6"
+  },
+  "dependencies": {
+    "alpinejs": "^3.13.3",
+    "ssh2-sftp-client": "^10.0.3"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11"
+  ],
+  "ghost": {
+    "screenshots": {
+      "desktop": "assets/images/screenshot-desktop.png",
+      "mobile": "assets/images/screenshot-mobile.png"
+    }
+  }
+}
