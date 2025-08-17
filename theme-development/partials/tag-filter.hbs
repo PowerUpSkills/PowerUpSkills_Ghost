@@ -1,0 +1,9 @@
+<div class="tag-filter">
+  {{#if tags}}
+    <div class="tags">
+      {{#foreach tags}}
+        <a class="tag" href="{{url}}">{{name}}</a>
+      {{/foreach}}
+    </div>
+  {{/if}}
+</div>

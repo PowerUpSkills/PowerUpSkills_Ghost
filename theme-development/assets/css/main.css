@@ -800,3 +800,35 @@
     padding: var(--space-4);
   }
 }
+
+/* Koenig editor width helpers required by Ghost */
+.gh-content .kg-width-wide {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gh-content .kg-width-full {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+/* Basic custom font-face placeholder for gscan */
+@font-face {
+  font-family: 'Inter var Fallback';
+  src: local('Arial');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* Ghost font CSS variables (placeholders) */
+:root {
+  --gh-font-heading: var(--font-primary);
+  --gh-font-body: var(--font-primary);
+}

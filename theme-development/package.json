@@ -15,6 +15,7 @@
   },
   "keywords": [
     "ghost",
+    "ghost-theme",
     "theme",
     "newsletter",
     "design",
@@ -23,7 +24,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/douloumis/powerupskills.git"
+    "url": "https://github.com/PowerUpSkills/PowerUpSkills_Ghost.git"
   },
   "scripts": {
     "dev": "gulp watch",
@@ -58,6 +59,7 @@
     "cssnano": "^6.0.1",
     "dotenv": "^16.3.1",
     "eslint": "^8.55.0",
+    "gscan": "^4.39.0",
     "gulp": "^4.0.2",
     "gulp-concat": "^2.6.1",
     "gulp-if": "^3.0.0",
@@ -67,7 +69,11 @@
     "gulp-sourcemaps": "^3.0.0",
     "gulp-terser": "^2.1.0",
     "gulp-zip": "^5.1.0",
-    "gscan": "^4.39.0",
+    "imagemin-gifsicle": "^7.0.0",
+    "imagemin-mozjpeg": "^10.0.0",
+    "imagemin-optipng": "^8.0.0",
+    "imagemin-pngquant": "^10.0.0",
+    "imagemin-svgo": "^11.0.1",
     "postcss": "^8.4.31",
     "postcss-import": "^15.1.0",
     "prettier": "^3.1.0",

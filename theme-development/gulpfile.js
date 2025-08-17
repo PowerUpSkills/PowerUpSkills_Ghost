@@ -7,6 +7,10 @@ const rename = require('gulp-rename');
 const sourcemaps = require('gulp-sourcemaps');
 const gulpif = require('gulp-if');
 const imagemin = require('gulp-imagemin');
+const imageminGifsicle = require('imagemin-gifsicle');
+const imageminMozjpeg = require('imagemin-mozjpeg');
+const imageminPngquant = require('imagemin-pngquant');
+const imageminSvgo = require('imagemin-svgo');
 const browserSync = require('browser-sync').create();
 require('dotenv').config({ path: '../.env' });
 
@@ -34,7 +38,7 @@ const paths = {
     dest: 'assets/built/images/'
   },
   templates: {
-    watch: ['**/*.hbs', 'partials/**/*.hbs']
+    watch: '**/*.hbs'
   },
   zip: {
     src: [
@@ -45,7 +49,6 @@ const paths = {
       '!assets/images/**',
       '!scripts/**',
       '!gulpfile.js',
-      '!package*.json',
       '!*.zip',
       '!*.log',
       '!.git/**'
@@ -88,20 +91,10 @@ gulp.task('js', () => {
     .pipe(browserSync.stream());
 });
 
-// Image optimization task
+// Image copy task (no optimization) to avoid plugin incompatibilities
+// TODO: Re-enable imagemin with compatible plugins if required
 gulp.task('images', () => {
   return gulp.src(paths.images.src)
-    .pipe(gulpif(isProduction, imagemin([
-      imagemin.gifsicle({ interlaced: true }),
-      imagemin.mozjpeg({ quality: 85, progressive: true }),
-      imagemin.optipng({ optimizationLevel: 5 }),
-      imagemin.svgo({
-        plugins: [
-          { removeViewBox: false },
-          { cleanupIDs: false }
-        ]
-      })
-    ])))
     .pipe(gulp.dest(paths.images.dest));
 });
 
@@ -129,9 +122,8 @@ gulp.task('serve', () => {
 
 // Watch task
 gulp.task('watch', gulp.series('css', 'js', 'serve', () => {
-  gulp.watch(paths.css.watch, gulp.series('css'));
-  gulp.watch(paths.js.watch, gulp.series('js'));
-  gulp.watch(paths.templates.watch).on('change', browserSync.reload);
+  gulp.watch([paths.css.watch], gulp.series('css'));
+  gulp.watch([paths.js.watch], gulp.series('js'));
 }));
 
 // Build task
