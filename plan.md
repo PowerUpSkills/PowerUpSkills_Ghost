@@ -14,6 +14,7 @@ Username: p33141
 Port: 22
 Password: 7OHMmZbLsozST12HyRfkaNkK
 
+
 Here’s a clean, developer-friendly setup that gets you from a fresh PikaPods Ghost to a smooth local→pod theme workflow (SFTP deploys on demand), plus wiring your Namecheap domain.
 Although i have done this manualy already on Namecheap so this is working.
 We need to focus on a local theme development workflow that can push to prod so i can verify at any time how it looks on prod. 
